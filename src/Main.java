@@ -23,17 +23,17 @@ public class Main {
                     System.out.println("Enter name, category and date for exmpl 21/12/27 (use , between answers please)");
                     String rawAnswer = input.nextLine();
                     String[] result = rawAnswer.split(",");
-                    System.out.println(ts.createTask(result[0], result[1], result[2]) ? "Done!" : "Failed!");
+                    System.out.println(ts.createTask(result[0], result[1].strip().toLowerCase(), result[2]) ? "Done!" : "Failed!");
                 }
                 case "2" -> {
                     System.out.print("Enter task id: ");
-                    int id = input.nextInt();
-                    System.out.println(ts.deleteTask(id) ? "Done!" : "Use valid id!");
+                    String id =  input.nextLine();
+                    System.out.println(ts.deleteTask(Integer.parseInt(id)) ? "Done!" : "Use valid id!");
                 }
                 case "3" -> {
                     System.out.print("Enter tasks category: ");
                     String category = input.nextLine();
-                    ts.getByCategory(category).forEach(t -> System.out.println(t.getCategory()));
+                    ts.getByCategory(category.strip().toLowerCase()).forEach(t -> System.out.println(t.toString()));
                 }
                 case "4" -> {
                     System.out.println("See you later!");

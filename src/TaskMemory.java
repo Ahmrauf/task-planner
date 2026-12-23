@@ -19,7 +19,8 @@ public class TaskMemory implements TaskInterface {
     public List<Task> findAll() {
         List<Task> list = new ArrayList<>();
         if(memory.isEmpty()) {
-            list.add(null);
+            System.out.println("Memory is empty");
+            return null;
         }
         list.addAll(memory);
         return list;
@@ -37,7 +38,7 @@ public class TaskMemory implements TaskInterface {
 
     @Override
     public void makeDone(int id) {
-        memory.remove(findById(id));
+        findById(id).setDone(true);
 
     }
 }

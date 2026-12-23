@@ -1,3 +1,5 @@
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -10,6 +12,8 @@ public class TaskService {
 
     public boolean createTask(String title, String category, String date)
     {
+
+        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd/MM/yyyy");
         if(title == null || title.isBlank())
         {
             System.out.println("Title is null");
@@ -19,7 +23,15 @@ public class TaskService {
         {
              category = "general";
         }
-        taskInterface.add(new Task(title, category, date));
+        LocalDate taskDate = LocalDate.parse(date.strip(), dtf);
+
+        if(taskDate.isBefore(LocalDate.now()))
+        {
+            System.out.println("Date is before now");
+            return false;
+        }
+
+        taskInterface.add(new Task(title, category, taskDate.toString()));
         return true;
     }
     public List<Task> getAllTasks()
