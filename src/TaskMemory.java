@@ -2,7 +2,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class TaskMemory implements TaskInterface {
-    ArrayList<Task> memory = new ArrayList<>();
+    private final ArrayList<Task> memory = new ArrayList<>();
 
     @Override
     public boolean add(Task task) {
@@ -17,7 +17,12 @@ public class TaskMemory implements TaskInterface {
 
     @Override
     public List<Task> findAll() {
-        return memory;
+        List<Task> list = new ArrayList<>();
+        if(memory.isEmpty()) {
+            list.add(null);
+        }
+        list.addAll(memory);
+        return list;
     }
 
     @Override
@@ -31,9 +36,8 @@ public class TaskMemory implements TaskInterface {
     }
 
     @Override
-    public boolean makeDone(int id) {
-        findById(id).setDone(true);
-        return true;
+    public void makeDone(int id) {
+        memory.remove(findById(id));
 
     }
 }

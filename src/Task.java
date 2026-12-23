@@ -1,6 +1,6 @@
 public class Task {
     private int id = lastId;
-    private static int lastId = 0;
+    private static int lastId = 1;
     private String name;
     private String category;
     private boolean isDone;
@@ -40,6 +40,6 @@ public class Task {
 
     @Override
     public String toString() {
-        return "name:%s, category:%s,isDone:%b,date:%s".formatted(name, category, isDone, date);
+        return "%d.name:%s, category:%s,isDone:%b,date:%s".formatted(id,name, category, isDone, date);
     }
 }

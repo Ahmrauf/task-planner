@@ -5,5 +5,5 @@ public interface TaskInterface {
     boolean remove(int id);
     List<Task> findAll();
     Task findById(int id);
-    boolean makeDone(int id);
+    void makeDone(int id);
 }

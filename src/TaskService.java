@@ -2,34 +2,34 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class TaskService {
-    private static  TaskMemory taskMemory;
+    private final TaskInterface taskInterface;
 
-    public TaskService(TaskMemory taskMemory) {
-        this.taskMemory = taskMemory;
+    public TaskService(TaskInterface taskInterface) {
+        this.taskInterface = taskInterface;
     }
 
-    private static boolean createTask(String title, String category, String date)
+    public boolean createTask(String title, String category, String date)
     {
-        if(title == null)
+        if(title == null || title.isBlank())
         {
             System.out.println("Title is null");
             return false;
         }
-        if(category == null)
+        if(category == null || category.isBlank())
         {
              category = "general";
         }
-        taskMemory.add(new Task(title,category,date));
+        taskInterface.add(new Task(title, category, date));
         return true;
     }
-    private static List<Task> getAllTasks()
+    public List<Task> getAllTasks()
     {
-     return taskMemory.findAll();
+     return taskInterface.findAll();
     }
-    private static List<Task> getByCategory(String category)
+    public List<Task> getByCategory(String category)
     {
         ArrayList<Task> list = new ArrayList<>();
-        for(var T : taskMemory.findAll())
+        for(var T : taskInterface.findAll())
         {
             if(T.getCategory().equals(category))
             {
@@ -38,15 +38,20 @@ public class TaskService {
         }
         return list;
     }
-    private static boolean markDone(int id)
-    {
-        taskMemory.makeDone(id);
+    public boolean markDone(int id) {
+        if (taskInterface.findById(id) == null) {
+            return false;
+        }
+        taskInterface.makeDone(id);
         return true;
     }
-    private static boolean deleteTask(int id)
+    public boolean deleteTask(int id)
     {
-        return taskMemory.remove(id);
-
+        if(taskInterface.findById(id) == null){
+            return false;
+        }
+        taskInterface.remove(id);
+        return true;
     }
 
 }
